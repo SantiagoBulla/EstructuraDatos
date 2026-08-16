@@ -44,3 +44,41 @@ for i in [10, 20, 30, 40]:
 
 
 # Sesion 2
+def invertir_arreglo(arreglo):
+    """Devuelve el arreglo al reves recorriendolo de atras hacia adelante."""
+    invertido = []
+    # range(len(arreglo) - 1, -1, -1): inicia en el ultimo indice,
+    # se detiene antes de -1 y retrocede de 1 en 1 (-1).
+    for i in range(len(arreglo) - 1, -1, -1):
+        invertido.append(arreglo[i])
+    return invertido
+
+
+def eliminar_duplicados(arreglo):
+    """Devuelve el arreglo sin repetidos, comparando uno por uno."""
+    sin_duplicados = []
+    for valor in arreglo:
+        repetido = False
+        for guardado in sin_duplicados:
+            if guardado == valor:
+                repetido = True
+        if not repetido:
+            sin_duplicados.append(valor)
+    return sin_duplicados
+
+
+# Prueba invertir_arreglo
+print("--- INVERTIR ARREGLO ---")
+caso1 = [1, 2, 3, 4, 5]
+print("caso 1:", caso1, "->", invertir_arreglo(caso1))
+
+caso2 = ["a", "b", "c"]
+print("caso 2:", caso2, "->", invertir_arreglo(caso2))
+
+# Prueba eliminar_duplicados
+print("\n--- ELIMINAR DUPLICADOS ---")
+caso3 = [1, 2, 2, 3, 1, 4, 3]
+print("caso 3:", caso3, "->", eliminar_duplicados(caso3))
+
+caso4 = ["rojo", "azul", "rojo", "verde", "azul"]
+print("caso 4:", caso4, "->", eliminar_duplicados(caso4))
